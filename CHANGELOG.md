@@ -1,54 +1,19 @@
-# 变更记录
+# What's New
 
-## 1.0.4rc1 — 未发布候选版本
+## VerdiWM 1.0.4 — 2026-12-09
 
-这是在已有 v1.0.3 之后的工程与发布安全候选版本，不修改既有 tag 或历史版本。
+- Added the `verdi` command and local visual Workbench for project setup,
+  research tasks, and interactive result graphs.
+- Improved model onboarding, including clearer asset discovery and configuration
+  checks for separate model source, weights, and datasets.
+- Improved research planning, multi-round task control, cancellation, and
+  recovery after interrupted runs.
+- Expanded diagnostic and cross-domain method search, with resumable retrieval
+  and clearer task results.
+- Improved GPU resource selection and Agibot checkpoint/configuration checks.
+- Added batch workflows for running and monitoring experiments across multiple
+  model projects.
+- Added signed community bundles for sharing reusable research knowledge.
 
-- 四阶段闭环相关入口按职责拆分，公共能力复用，并增加目录和依赖方向检查。
-- 控制面迁移至 Python 3.12，并升级 Pillow、cryptography、pytest 等已知漏洞依赖。
-- 本地 HTTP API 默认要求每次启动生成的令牌；浏览器令牌只保存在标签页会话中。
-- 发布源码、wheel、sdist 分别审计；公开测试报告只保留数值汇总，不包含主机信息。
-- effect-label 队列使用安装包模块入口，支持显式控制面解释器、模型代码和协议路径。
-- 分别验证锁定依赖安装与按 wheel 声明解析的安装；记录实际依赖版本及 wheel 摘要。
-- 固定 GitHub Actions 提交，加入依赖更新、已知漏洞检查和在线 wheel 安装工作流。
-- 工作台使用可编辑的原生前端源码，补齐许可与引用说明，明确平台及科学验证边界。
-- 修复 doctor 的 Python 支持判断和虚拟环境解释器路径；损坏项目配置与无效检索源码路径明确报错。
-- 默认研究计划保留 digest 历史并原子切换最新版本，阻塞计划不再错误推荐直接运行。
-- 调度执行核对 SQLite 中已确认的任务，拒绝篡改队列；进程互斥复用内核文件锁。
-- 本地 CPU 验证保留输入、receipt 和 CAS，支持命令结束后的证据复核。
-- 上线前边界测试修复配置类型错误、输出路径错误和交互空行退出；CPU 验证增加超时及取消清理。
-- HTTP 服务构造失败释放端口和凭据目录，原子写与文件锁失败关闭文件描述符。
-- 统一运行、状态、取消与复现命令的项目状态目录；修复子目录生成计划的项目归属。
-- 计划和项目配置在锁内检查写入冲突；重复生成问卷不再覆盖已填写答案。
-- Archive/CAS 创建前检查原始输出路径，补充多进程写入与任务重启恢复测试。
-- 配对诊断保存正向、负向和零差异观察，检索时复算归档视频；执行 `PASS` 不再充当收益先验。
-- 提供可安装的 Wan 未来帧评价冻结与测量入口，两轮候选排序复用公共检索和调度服务。
-- 原生推理证据核对完整命令、配置、manifest 和视频身份，拒绝未声明的运行时配置覆盖。
-- 终态恢复从 CAS receipt 核验并补结算，拒绝缺失证据、篡改投影和成本未知时的自动重跑。
-- 顶层调度自动索引显式声明的候选诊断结果；重启时幂等积累，负向和零差异观察同样保留。
-- GPU 查询失败和非有限数值拒绝准入；多卡选择跳过繁忙候选，失败回收已申请的部分租约。
-- 模型依赖 import 与 pip check 的超时可配置，超时或取消时回收完整进程组。
-- 无 Git 历史的源码快照与 wheel 可完成文献 staging，使用有范围的源码和 schema 内容摘要；摘要不授予 Git worktree 的实现或执行权限。
-- 交互终端新增自适应项目面板、明确的下一步和分组命令列表；结果卡展示接入修复步骤与问卷。
-- 修复真实终端默认回车取消向导、方向键关闭面板、菜单选择不可见和退出无效；保留无颜色与管道体验。
-- 损坏配置显示根因且阻止误初始化；交互默认计划跟随配置所在项目，下一步建议统一使用接入检查结果。
-- 普通 CLI 与终端任务查询复用同一任务库工厂；库读取失败明确报错，命令别名统一从注册表解析，配置保存与实验就绪分别呈现。
-- 候选 batch 与 queue 从同一份读取快照完成解析和摘要计算；同一队列的执行与恢复共用文件锁，拒绝并发写入覆盖完成状态。
-- 检索与恢复复用归档 receipt 证据校验；判定、失败上下文或声明的支持证据缺失、损坏、错绑时，不再将该经验用于候选排序。
-- 已阻塞的研究计划跳过大模型和数据的完整摘要，明确保存未冻结输入；就绪计划仍完整绑定并在执行前检查漂移，保留旧计划读取能力。
-- 首次接入向导可分别填写权重与源码目录，复用公共接入检查；普通 plan/run 与交互终端支持 `--rounds N`，轮数变更持久化派生计划并一次确认，多轮共用总预算与 campaign 状态/取消入口。
-- 明确的自然语言轮数指令可准备可审阅计划，保留原研究目标；终端直接选择轮数，`--stop-on-success` 仅在冻结验证器正式确认目标收益后提前停，不以诊断重复或 pipeline 通过代替。
-- 连续控制器记录预算耗尽、连续失败及内部停止原因，传播本轮停止信号并恢复未完成迭代，避免收到停止请求后继续启动下一轮。
-- 前台调度和模型执行响应取消，回收已跟踪的本地后代并保留阶段、耗时与租约记录；取消结果不充当科学成功或已结算成本。
-- 每轮文献检索使用当前诊断与已核验经验，保留可审阅查询计划；移除执行策略对学术查询的污染，明确组合领域与诊断约束，并记录真实请求、缓存、恢复和联网失败原因。
-- 独立 campaign 共享知识库时以冻结控制器输入隔离实验身份，恢复保留旧输入锁；超长 ID 保留控制器和轮数，并区分被截断的原始名称。
-- 已阻塞任务在源码修复后可创建新 revision，保留旧终态与调度快照；同 revision 重复运行返回原结果，首页和 `/resume` 按当前计划展示恢复步骤。
-- 显式 evaluator 的计划预览与确认执行保持一致；adapter profile 可声明已知接口阻塞，内置 Wan 训练桥在计划阶段明确阻止执行，并区分独立 arm-slot 诊断与尚未实现的完整 campaign。
-
-发布状态以最终提交的 CI、依赖安全报告和远端发布设置为准。新增漏洞审计命中
-或无法完成查询时必须阻断安全门禁；功能测试通过不能代替漏洞处理。
-
-## 1.0.3 及更早版本
-
-远端已有 v0.1.0、v1.0.0、v1.0.1、v1.0.2、v1.0.3 标签。
-历史版本详见仓库 tags；本记录不把本次未发布改动追溯归入旧版本。
+See the [project releases](https://github.com/littlamber/VerdiWM/releases) for
+earlier versions.

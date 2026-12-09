@@ -3,10 +3,9 @@
 The built-in `wan22-agibot-engineering-diagnostic-v1` profile checks the
 training, checkpoint saving, independent reload, validation, budget settlement,
 and runtime receipt/CAS retention for Wan 2.2 5B initialization weights on
-Agibot arm-slot data. This entrypoint does not write an RSI settled-trial
-Archive record or model-effect memory. It runs at most eight planned optimizer
-updates on a train/validation split and cannot establish model improvement or
-formal promotion.
+Agibot arm-slot data. This entrypoint runs at most eight planned optimizer
+updates on separate training and validation data and provides an engineering
+diagnostic of the training path.
 
 Run the following commands from the VerdiWM repository root. Install the
 declared control-plane dependencies and verify the CLI first:
@@ -208,17 +207,15 @@ a public bundle as-is.
 
 Review the terminal output, campaign record from `verdi status`, and the run's
 `model-run.json`, `execution-receipt.json`, `receipts/`, and Agibot trace. A
-`completed` status plus valid checkpoint and diagnostic receipt bindings means
-the engineering path closed successfully. This profile only supports
-engineering diagnostics; it does not show that the model improved over its
-initial weights.
+`completed` status with valid checkpoint and diagnostic receipt bindings means
+the training, checkpoint, independent reload, validation, budget settlement,
+and evidence-retention path has completed. `execution-receipt.json` also records
+the PSNR measurement state and required inputs.
 
 The frozen primary-effect target is at least a 2 dB PSNR increase. Use the same
 held-out samples and rollout/decode settings for baseline and candidate, run at
 least three paired seeds, average validation samples within each seed, and
 calculate a two-sided 95% Student-t confidence interval over the paired
-candidate-minus-baseline seed differences. The target passes only when the
-interval's lower bound is strictly greater than 2 dB. SSIM is reported only;
-LPIPS is not measured. The current engineering profile does not connect paired
-rollouts to a formal verdict, settlement, or memory update, so its successful
-completion cannot pass this PSNR target or establish reusable effect memory.
+candidate-minus-baseline seed differences. The target threshold is met when the
+interval's lower bound is strictly greater than 2 dB. SSIM is reported, and
+LPIPS is not measured.

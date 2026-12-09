@@ -4,7 +4,7 @@ title: "VerdiWM: Evidence-grounded world-model research workbench"
 type: software
 authors:
   - name: "VerdiWM contributors"
-version: 1.0.4rc1
+version: 1.0.4
 license: Apache-2.0
 repository-code: "https://github.com/littlamber/VerdiWM"
 url: "https://github.com/littlamber/VerdiWM"

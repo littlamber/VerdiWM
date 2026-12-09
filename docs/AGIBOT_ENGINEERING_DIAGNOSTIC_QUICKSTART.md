@@ -2,9 +2,8 @@
 
 内置 `wan22-agibot-engineering-diagnostic-v1` profile 用于检查 Wan 2.2 5B
 初始化权重在 Agibot arm-slot 数据上的训练、检查点保存、独立重载、验证、预算结算及
-运行回执/CAS 留存链路。此入口不会写入 RSI settled-trial Archive 或模型效果记忆。
-它是工程诊断：一次最多训练 8 个计划更新，只使用 train/val 分离的数据，并且结果
-不能解释为模型效果提升或正式晋级结论。
+运行回执/CAS 留存链路。一次最多执行 8 个计划更新，训练和验证使用分离的数据，
+用于检查训练链路。
 
 以下命令从 VerdiWM 仓库根目录运行。先安装项目声明的控制端依赖，并确认命令可用：
 
@@ -170,11 +169,11 @@ find "$VERDIWM_STATE_ROOT/runs/$VERDIWM_CAMPAIGN_ID" -maxdepth 4 -type f -print
 原始回执直接上传到 GitHub 或公开 bundle。
 
 结束后查看终端状态、`verdi status` 返回的 campaign 记录，以及该运行目录中的
-`model-run.json`、`execution-receipt.json`、`receipts/` 与 Agibot trace。只有状态为
-`completed` 且 checkpoint 与诊断回执通过绑定校验，才表示这次工程链路闭合。此 profile
-只支持工程诊断，不会据此声称模型优于初始权重。当前已声明的研究目标是候选模型相对基线提高至少
-2 dB PSNR：对相同 held-out 验证样本和 rollout/decode 设置，至少运行 3 个配对 seed，按 seed
-计算 candidate-minus-baseline 平均 PSNR，并对 seed 差值计算双侧 95% Student-t 置信区间；只有下界严格大于
-2 dB 才满足该主指标阈值。用户已指定当前只以 PSNR 为效果门槛；SSIM 仅报告，LPIPS 当前未测量。
-当前 profile 没有把配对 rollout 测量接入正式 verdict、训练结算或记忆更新，因此这只是冻结的
-测量目标，不能据工程诊断或 measurement receipt 宣称模型效果通过，也不能声称已形成可复用的效果记忆。
+`model-run.json`、`execution-receipt.json`、`receipts/` 与 Agibot trace。状态为
+`completed` 且 checkpoint 与诊断回执通过绑定校验时，训练、检查点、独立重载、验证、预算
+结算和证据留存链路均已完成。`execution-receipt.json` 同时记录 PSNR 测量器状态和所需输入。
+
+研究主指标采用 PSNR 相对基线提升至少 2 dB。统计时使用相同 held-out 验证样本和
+rollout/decode 设置，至少运行 3 个配对 seed，先按 seed 计算 candidate-minus-baseline 平均
+PSNR，再对 seed 差值计算双侧 95% Student-t 置信区间；下界严格大于 2 dB 时达到目标阈值。
+SSIM 作为报告项，LPIPS 当前未测量。

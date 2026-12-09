@@ -201,7 +201,9 @@ verdiwm-onboard /path/to/model \
   --evaluator-contract /path/to/contracts/task-success-v1.json
 ```
 
-Discovery evidence is not a performance claim. Only a passing frozen evaluator receipt may enter reusable optimization memory.
+Discovery results supply candidate methods for the research plan. Passing frozen
+evaluator receipts are indexed as reusable optimization memory; discovery alone
+does not establish model performance.
 
 Required evaluator assets are fingerprinted during onboarding, checked before
 and after CPU conformance, embedded in the PASS receipt, and recomputed before

@@ -126,7 +126,7 @@
 
 ## 7. 开源发布与服务边界
 
-- 发布流程见 `docs/RELEASING.md`。当前支持 Linux/WSL2、Python 3.12，发布状态为 Beta。未经测试的平台或 GPU 效果不得写成支持承诺。
+- 发布流程见 `docs/RELEASING.md`。当前正式版本支持 Linux/WSL2、Python 3.12；未经测试的平台或 GPU 效果不得写成支持承诺。
 - 首次外部安装允许联网但必须 `uv sync --locked`；开发验证保持离线。CI 固定 uv 版本、构建依赖版本，控制面不隐式安装 `torch-tests`。
 - `wmloop/` 禁止导入 `scripts`；可复用服务必须放进安装包。wheel/sdist 与源码快照必须同时检查，并在 checkout 之外的新环境执行实际 schema、资源和服务验证。
 - 路径信任校验复用 `wmloop.storage.checked_path`，在 resolve 前检查原路径和父目录；不能先 resolve 再声称拒绝了符号链接。它不替代进程隔离，也不承诺抵抗恶意并发替换目录。

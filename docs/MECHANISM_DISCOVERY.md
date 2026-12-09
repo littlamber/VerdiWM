@@ -1,8 +1,8 @@
 # Mechanism Discovery Beyond Keyword Matching
 
-The literature pipeline separates candidate collection from mechanism and
-novelty assessment. A keyword hit can add a paper to the candidate pool, but a
-missing keyword is never evidence that a mechanism is new.
+The literature pipeline collects papers from diagnostic, operator, architecture,
+and cross-domain views, then compares evidence-backed mechanism descriptions
+against registered primitives and prior research.
 
 ## Pipeline
 
@@ -36,9 +36,8 @@ views. Cross-domain query lenses remain available in the `full` profile, but
 are not silently mixed into the normal route. The selected budget and whether
 query views were truncated are recorded in the atlas report and input hash.
 
-Use `--complexity-budget full` only for a deliberate audit or a new research
-campaign. This limits retrieval work; it does not change the evidence or
-promotion boundary, and it never turns a paper into executable authority.
+Use `--complexity-budget full` for a broader literature review. The selected
+budget and candidate sources are recorded in the atlas report.
 
 Titles and method names do not participate in structural similarity. Reviewed
 or model-produced annotations must quote text that exists in the staged
@@ -63,10 +62,10 @@ arguments. A new paper is not screened as structurally new merely because it
 uses different terminology from prior literature or from an already attempted
 target-side module.
 
-The comparison label is a research-screening label, not a publication novelty
-claim. A candidate may be admitted to implementation only after source,
-revision, license, target hook, falsification criterion, and target-side
-evaluation are complete.
+The comparison labels organize research screening; they are not publication
+novelty claims. Before a candidate enters implementation, its source revision,
+license, target hook, falsification criterion, and target-side evaluation are
+recorded.
 
 ## Local Source Completion
 

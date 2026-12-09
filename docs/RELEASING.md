@@ -2,7 +2,7 @@
 
 ## 发布对象与支持范围
 
-当前支持 Linux（Windows 使用 WSL2）和 Python 3.12，项目处于 Beta 阶段。
+当前正式版本支持 Linux（Windows 使用 WSL2）和 Python 3.12。
 控制面测试与真实模型/GPU 验证分别记录，未经验证的平台或效果不作支持承诺。
 主实现放在 `wmloop/`；`scripts/` 仅作入口和运维工具，库代码不得导入它。
 工作台直接使用 `wmloop/web/` 中的 HTML/CSS/JavaScript，不需要前端构建。
@@ -90,7 +90,7 @@ JSON 请求大小与读取时间。所有 API 使用每次启动的访问令牌�
   包含可选测试依赖；命中公告时不能用 CPU 测试通过替代修复或经过审查的适用性分析。
 - 远端设置见 `GITHUB_SETTINGS.md`。已有公开仓库不自动重写历史或强推；本地报告
   不代表远端 required checks、私密漏洞报告或 secret scanning 已启用。
-- 未发布候选使用 1.0.4rc1，不覆盖现有 v1.0.3。版本、CHANGELOG 与 CITATION.cff 一起维护。
+- 正式版本使用 1.0.4。版本、CHANGELOG 与 CITATION.cff 一起维护，并创建对应的 `v1.0.4` 标签。
 
 在线安全查询只发送依赖名称和版本，不上传源码、模型、数据或凭据。报告绑定
 锁文件 SHA256 和查询时间；锁文件变化后必须重新检查。测试与安装产物只证明

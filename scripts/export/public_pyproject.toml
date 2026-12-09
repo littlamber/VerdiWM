@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "verdiwm"
-version = "1.0.3"
+version = "1.0.4"
 description = "Evidence-grounded diagnosis, repair, and transfer for world models."
 readme = "README.md"
-requires-python = ">=3.10,<3.11"
+requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 keywords = ["world-models", "automated-research", "diagnosis", "causal-transfer"]
@@ -15,19 +15,19 @@ classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Science/Research",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
   "imageio[ffmpeg]>=2.34,<3",
   "jsonschema>=4.23,<5",
   "numpy>=1.26,<3",
-  "Pillow>=10,<13",
+  "Pillow>=13,<14",
   "pydantic>=2.8,<3",
   "PyYAML>=6,<7",
-  "cryptography>=41,<44",
+  "cryptography>=50.0.2,<51",
   "tenacity>=9,<10",
-  "tomli>=2,<3; python_version < '3.11'",
+  "tomli>=2,<3",
 ]
 
 [dependency-groups]
