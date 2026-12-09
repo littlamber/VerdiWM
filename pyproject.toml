@@ -119,4 +119,4 @@ testpaths = ["tests"]
 addopts = "-ra"
 
 [tool.uv]
-constraint-dependencies = ["filelock>=4.2.10", "setuptools>=84.2.1"]
+constraint-dependencies = ["filelock>=4.3.0", "setuptools>=84.2.1"]
